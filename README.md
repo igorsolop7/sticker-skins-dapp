@@ -1,36 +1,124 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sticker Skins dApp
+
+A Web3 dApp for Solana Seeker that allows users to collect, trade, and gift digital stickers as compressed NFTs. Built with Next.js 14, TypeScript, and Tailwind CSS.
+
+## Features
+
+- 🎁 **Pack Opening**: Open digital sticker packs to receive random stickers
+- 🖼️ **Collection View**: View your complete sticker collection in Panini album style
+- 🎯 **Gifting System**: Gift stickers to friends using Solana Pay QR codes
+- 📱 **Mobile Optimized**: Responsive design for mobile and desktop
+- ⚡ **Compressed NFTs**: Uses Metaplex Bubblegum for cost-effective NFT operations
+- 🔗 **Wallet Integration**: Seamless integration with Solana wallets
+
+## Tech Stack
+
+- **Frontend**: Next.js 14, TypeScript, Tailwind CSS
+- **Blockchain**: Solana, Metaplex Bubblegum
+- **Wallet**: Solana Wallet Adapter
+- **Storage**: Irys/Arweave for decentralized metadata storage
+- **Animations**: Framer Motion
+- **State Management**: Zustand
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ and npm
+- A Solana wallet (Phantom, Solflare, etc.)
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd sticker-skins-dapp
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Copy environment variables:
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Update environment variables in `.env.local`:
+```env
+NEXT_PUBLIC_SOLANA_NETWORK=devnet
+NEXT_PUBLIC_SOLANA_RPC_URL=https://api.devnet.solana.com
+# Add other required variables...
+```
 
-## Learn More
+### Development
 
-To learn more about Next.js, take a look at the following resources:
+Run the development server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# Default (uses .env.local settings)
+npm run dev
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Specific networks
+npm run dev:devnet    # Force devnet
+npm run dev:mainnet   # Force mainnet
+npm run dev:localnet  # Force localnet
+```
 
-## Deploy on Vercel
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Available Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run type-check` - Run TypeScript type checking
+- `npm run clean` - Clean build artifacts
+
+## Project Structure
+
+```
+src/
+├── app/                 # Next.js app router pages
+├── components/          # React components
+├── hooks/              # Custom React hooks
+├── lib/                # Library configurations
+├── stores/             # Zustand state stores
+├── types/              # TypeScript type definitions
+└── utils/              # Utility functions and constants
+```
+
+## Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `NEXT_PUBLIC_SOLANA_NETWORK` | Solana network (mainnet-beta, devnet, testnet, localnet) | Yes |
+| `NEXT_PUBLIC_SOLANA_RPC_URL` | Solana RPC endpoint URL | Yes |
+| `NEXT_PUBLIC_MERKLE_TREE_ADDRESS` | Metaplex Bubblegum merkle tree address | No |
+| `NEXT_PUBLIC_COLLECTION_MINT` | Collection mint address | No |
+| `NEXT_PUBLIC_IRYS_NODE` | Irys node URL for storage | No |
+
+## Development Roadmap
+
+This project follows a spec-driven development approach. See the implementation tasks in `.kiro/specs/sticker-skins-dapp/tasks.md`.
+
+### Current Status: ✅ Task 1 Complete
+- [x] Project structure and dependencies setup
+- [ ] Core TypeScript interfaces and types
+- [ ] Wallet connection infrastructure
+- [ ] Basic application layout and routing
+- [ ] And more...
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
